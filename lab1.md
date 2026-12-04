@@ -165,15 +165,16 @@ Furnizarea datelor financiare este responsabilitatea unui sistem extern. Tranzac
 ### Diagrama de context
 
 ```mermaid
-flowchart LR
-    U["Utilizator<br/>[Person]<br/>Investitor individual"]
-    D["Personal Investment Dashboard<br/>[Software System]<br/>Monitorizarea actiunilor"]
-    M["Market Data Provider<br/>[External Software System]<br/>Furnizor de date financiare"]
+flowchart TD
+    U["Utilizator<br/>[Persoană]<br/>Investitor individual"]
 
-    U -->|"Se autentifica, cauta actiuni si gestioneaza Watchlist"| D
-    D -->|"Afiseaza preturi, istoric si lista personala"| U
-    D -->|"Solicita date despre actiuni"| M
-    M -->|"Furnizeaza preturi si date istorice"| D
+    D["Personal Investment Dashboard<br/>[Sistem informatic]<br/>Monitorizarea acțiunilor"]
+
+    M["Market Data Provider<br/>[Sistem extern]<br/>Furnizor de date financiare"]
+
+    U -->|"Caută acțiuni și gestionează lista personală"| D
+    D -->|"Solicită date financiare"| M
+    M -->|"Furnizează prețuri și istoric"| D
 
     style U fill:#08427b,color:#ffffff,stroke:#052e56
     style D fill:#1168bd,color:#ffffff,stroke:#08427b
