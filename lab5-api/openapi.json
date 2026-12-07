@@ -1,0 +1,1294 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Personal Investment Dashboard",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/stocks": {
+      "get": {
+        "summary": "Stocks",
+        "operationId": "stocks_api_v1_stocks_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "overview",
+                "trending"
+              ],
+              "type": "string",
+              "default": "overview",
+              "title": "View"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "exchange",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "NASDAQ",
+                    "NYSE"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Exchange"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagenumber"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Pagesize"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                },
+                "examples": {
+                  "filtered": {
+                    "value": {
+                      "items": [
+                        {
+                          "stockId": "NASDAQ:AAPL",
+                          "symbol": "AAPL",
+                          "name": "Apple Inc.",
+                          "exchange": "NASDAQ",
+                          "currency": "USD",
+                          "active": true
+                        }
+                      ]
+                    }
+                  },
+                  "empty": {
+                    "value": {
+                      "items": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "400",
+                  "message": "Date invalide"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentificare necesara",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "401",
+                  "message": "Autentificare necesara"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acces interzis",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "403",
+                  "message": "Acces interzis"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Actiune inexistenta",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "404",
+                  "message": "Actiune inexistenta"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limita depasita",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "429",
+                  "message": "Limita depasita"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Secunde de asteptare"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporar indisponibil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "503",
+                  "message": "Temporar indisponibil"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stocks/{stockId}": {
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_api_v1_stocks__stockId__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "stockId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Stockid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stock"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "400",
+                  "message": "Date invalide"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentificare necesara",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "401",
+                  "message": "Autentificare necesara"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acces interzis",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "403",
+                  "message": "Acces interzis"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Actiune inexistenta",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "404",
+                  "message": "Actiune inexistenta"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limita depasita",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "429",
+                  "message": "Limita depasita"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Secunde de asteptare"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporar indisponibil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "503",
+                  "message": "Temporar indisponibil"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stocks/{stockId}/price": {
+      "get": {
+        "summary": "Price",
+        "operationId": "price_api_v1_stocks__stockId__price_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "stockId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Stockid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Price"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "400",
+                  "message": "Date invalide"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentificare necesara",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "401",
+                  "message": "Autentificare necesara"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acces interzis",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "403",
+                  "message": "Acces interzis"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Actiune inexistenta",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "404",
+                  "message": "Actiune inexistenta"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limita depasita",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "429",
+                  "message": "Limita depasita"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Secunde de asteptare"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporar indisponibil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "503",
+                  "message": "Temporar indisponibil"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stocks/{stockId}/history": {
+      "get": {
+        "summary": "History",
+        "operationId": "history_api_v1_stocks__stockId__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "stockId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Stockid"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "30",
+                "90",
+                "365"
+              ],
+              "type": "string",
+              "default": "30",
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "400",
+                  "message": "Date invalide"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentificare necesara",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "401",
+                  "message": "Autentificare necesara"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acces interzis",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "403",
+                  "message": "Acces interzis"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Actiune inexistenta",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "404",
+                  "message": "Actiune inexistenta"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limita depasita",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "429",
+                  "message": "Limita depasita"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Secunde de asteptare"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporar indisponibil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "503",
+                  "message": "Temporar indisponibil"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/watchlist": {
+      "get": {
+        "summary": "Watchlist",
+        "operationId": "watchlist_api_v1_watchlist_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagenumber"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Pagesize"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                },
+                "examples": {
+                  "filtered": {
+                    "value": {
+                      "items": [
+                        {
+                          "stockId": "NASDAQ:AAPL",
+                          "symbol": "AAPL",
+                          "name": "Apple Inc.",
+                          "exchange": "NASDAQ",
+                          "currency": "USD",
+                          "active": true
+                        }
+                      ]
+                    }
+                  },
+                  "empty": {
+                    "value": {
+                      "items": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "400",
+                  "message": "Date invalide"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentificare necesara",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "401",
+                  "message": "Autentificare necesara"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acces interzis",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "403",
+                  "message": "Acces interzis"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Actiune inexistenta",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "404",
+                  "message": "Actiune inexistenta"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limita depasita",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "429",
+                  "message": "Limita depasita"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Secunde de asteptare"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporar indisponibil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "503",
+                  "message": "Temporar indisponibil"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add",
+        "operationId": "add_api_v1_watchlist_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddStock"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Change"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "400",
+                  "message": "Date invalide"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentificare necesara",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "401",
+                  "message": "Autentificare necesara"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acces interzis",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "403",
+                  "message": "Acces interzis"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Actiune inexistenta",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "404",
+                  "message": "Actiune inexistenta"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limita depasita",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "429",
+                  "message": "Limita depasita"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Secunde de asteptare"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporar indisponibil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "503",
+                  "message": "Temporar indisponibil"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/watchlist/{stockId}": {
+      "delete": {
+        "summary": "Remove",
+        "operationId": "remove_api_v1_watchlist__stockId__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "stockId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Stockid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Change"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "400",
+                  "message": "Date invalide"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentificare necesara",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "401",
+                  "message": "Autentificare necesara"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acces interzis",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "403",
+                  "message": "Acces interzis"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Actiune inexistenta",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "404",
+                  "message": "Actiune inexistenta"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limita depasita",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "429",
+                  "message": "Limita depasita"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Secunde de asteptare"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporar indisponibil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "503",
+                  "message": "Temporar indisponibil"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddStock": {
+        "properties": {
+          "stockId": {
+            "type": "string",
+            "title": "Stockid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "stockId"
+        ],
+        "title": "AddStock"
+      },
+      "Change": {
+        "properties": {
+          "stockId": {
+            "type": "string",
+            "title": "Stockid"
+          },
+          "added": {
+            "type": "boolean",
+            "title": "Added"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stockId",
+          "added"
+        ],
+        "title": "Change"
+      },
+      "Error": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Error"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "History": {
+        "properties": {
+          "stockId": {
+            "type": "string",
+            "title": "Stockid"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stockId",
+          "days",
+          "points",
+          "complete"
+        ],
+        "title": "History"
+      },
+      "Page": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Stock"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "nextPage": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextpage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "nextPage"
+        ],
+        "title": "Page"
+      },
+      "Point": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "close": {
+            "type": "number",
+            "title": "Close"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "close"
+        ],
+        "title": "Point"
+      },
+      "Price": {
+        "properties": {
+          "stockId": {
+            "type": "string",
+            "title": "Stockid"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "providerTime": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Providertime"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "delayed",
+              "stale",
+              "unavailable",
+              "closed"
+            ],
+            "title": "Freshness"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stockId",
+          "price",
+          "providerTime",
+          "freshness"
+        ],
+        "title": "Price"
+      },
+      "Stock": {
+        "properties": {
+          "stockId": {
+            "type": "string",
+            "title": "Stockid"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "exchange": {
+            "type": "string",
+            "title": "Exchange"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stockId",
+          "symbol",
+          "name",
+          "exchange",
+          "currency",
+          "active"
+        ],
+        "title": "Stock"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
